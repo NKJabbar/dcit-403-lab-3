@@ -33,13 +33,3 @@ To run validation checks:
 python3 -c "from lab3_agent import run_validation_suite; print(run_validation_suite())"
 ```
 
-## Assessment Criteria Mapping
-
-- **Functional Correctness (40%)**: deterministic FSM transitions and validated event ingestion.
-- **Agent Design Quality (25%)**: explicit goals, incident context, and separation of event parsing from reaction logic.
-- **Coordination & Communication (20%)**: communication events included in action trace.
-- **Documentation (15%)**: diagram, implementation, and reproducible trace artifacts.
-
-## Academic Integrity
-
-All implementation artifacts in this repository were authored for this lab submission.
