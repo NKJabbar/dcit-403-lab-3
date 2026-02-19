@@ -1,0 +1,45 @@
+GOALS: protect_human_life, stabilize_incident_zone, evacuate_victim, maintain_operational_readiness
+EVENT trigger: FIRE_ALERT from thermal_sensor (severity=3, payload={'type': 'fire', 'severity': '3', 'zone': 'A2'})
+STATE before: IDLE
+CONTEXT: incident_zone=A2, priority=3
+COMMS[Medical+Fire]: High-severity incident, immediate multi-team dispatch
+ACTION: assess threat and dispatch emergency protocol
+ACTION: move to incident site and coordinate responders
+STATE after: RESPONDING
+EVENT trigger: OBSTACLE_DETECTED from lidar (severity=1, payload={'type': 'obstacle', 'severity': '1', 'object': 'blocked corridor'})
+STATE before: RESPONDING
+COMMS[Navigation]: Obstacle detected; computing alternate route
+ACTION: reroute path using local obstacle map
+STATE after: RESPONDING
+EVENT trigger: VICTIM_LOCATED from vision_module (severity=2, payload={'type': 'victim', 'severity': '2', 'id': 'victim-17'})
+STATE before: RESPONDING
+COMMS[Medical]: Victim victim-17 located; beginning assisted extraction
+ACTION: execute rescue path and provide first aid support
+STATE after: RESCUING
+EVENT trigger: AREA_SECURED from command_center (severity=1, payload={'type': 'secure', 'severity': '1', 'zone': 'A2'})
+STATE before: RESCUING
+COMMS[Command]: Zone A2 secured; mission segment complete
+ACTION: mission complete; report status to command center
+STATE after: IDLE
+EVENT trigger: BATTERY_LOW from power_manager (severity=2, payload={'type': 'battery_low', 'severity': '2', 'level': '18%'})
+STATE before: IDLE
+COMMS[Ops]: Battery low; pausing mission and routing to charging dock
+ACTION: suspend mission and navigate to charging dock
+STATE after: RECHARGING
+EVENT trigger: BATTERY_OK from power_manager (severity=1, payload={'type': 'battery_ok', 'severity': '1', 'level': '92%'})
+STATE before: RECHARGING
+COMMS[Ops]: Battery restored; returning to standby posture
+ACTION: battery restored; return to standby
+STATE after: IDLE
+EVENT trigger: MEDICAL_ALERT from vital_monitor (severity=2, payload={'type': 'medical', 'severity': '2', 'zone': 'B1'})
+STATE before: IDLE
+CONTEXT: incident_zone=B1, priority=2
+COMMS[Ops]: Incident acknowledged, dispatching nearest responders
+ACTION: assess threat and dispatch emergency protocol
+ACTION: move to incident site and coordinate responders
+STATE after: RESPONDING
+EVENT trigger: AREA_SECURED from command_center (severity=1, payload={'type': 'secure', 'severity': '1', 'zone': 'B1'})
+STATE before: RESPONDING
+COMMS[Command]: Zone B1 secured; mission segment complete
+ACTION: mission complete; report status to command center
+STATE after: IDLE
